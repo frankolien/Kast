@@ -1,0 +1,18 @@
+name: kast_local_store
+description: On-device storage for Kast. hydrated_bloc on Hive for UI state, hive_ce boxes for cached data, secure storage for secrets.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
+  hydrated_bloc: ^11.0.0
+  path_provider: ^2.1.6
+  uuid: ^4.6.0
