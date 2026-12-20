@@ -1,0 +1,28 @@
+name: feature_auth
+description: Session, sign-in and sign-out. Season 1 uses a dev session; Season 3 swaps in passkeys.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  bloc: ^9.2.2
+  bloc_concurrency: ^0.3.1
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+  kast_api_client: any
+  kast_core: any
+  kast_local_store: any
+  kast_ui_kit: any
+  uuid: ^4.6.0
+
+dev_dependencies:
+  bloc_test: ^10.0.1
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.5
