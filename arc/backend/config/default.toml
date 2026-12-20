@@ -1,0 +1,16 @@
+# Layered config: default.toml -> {KAST_ENV}.toml -> KAST__* env vars.
+# Example override: KAST__HTTP__PORT=9090
+
+[http]
+host = "127.0.0.1"
+port = 8080
+
+[telemetry]
+# "pretty" for local dev, "json" in deployed environments.
+format = "pretty"
+filter = "info,api=debug"
+
+# Season 2:
+# [database]
+# url comes from KAST__DATABASE__URL, never from this file.
+# max_connections = 20
