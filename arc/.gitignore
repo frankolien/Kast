@@ -1,0 +1,20 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+pubspec_overrides.yaml
+
+# Rust
+backend/target/
+
+# Env / secrets
+.env
+env/*.local.json
+
+.DS_Store
+
+apps/consumer/assets/

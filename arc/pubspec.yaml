@@ -1,0 +1,31 @@
+name: kast_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+workspace:
+  - apps/consumer
+  - packages/core
+  - packages/ui_kit
+  - packages/api_client
+  - packages/local_store
+  - packages/features/feature_auth
+  - packages/features/feature_home
+  - packages/features/feature_cards
+
+dev_dependencies:
+  melos: ^8.10.1
+  very_good_analysis: ">=11.0.0 <11.1.0"
+
+melos:
+  scripts:
+    analyze:
+      run: melos exec -- flutter analyze .
+      description: Analyze every package.
+    test:
+      run: melos exec --dir-exists=test -- flutter test
+      description: Run tests in every package that has them.
+    gen:
+      run: melos exec --depends-on=build_runner -- dart run build_runner build -d
+      description: Run code generation (freezed, json_serializable) where used.

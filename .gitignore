@@ -1,0 +1,11 @@
+01-slides/
+02-plan/
+03-system-design/
+04-kast-research/
+05-reading/
+.dist/
+
+arc/apps/consumer/assets/
+arc/screenshots/
+
+.DS_Store

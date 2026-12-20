@@ -1,0 +1,15 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    # Raw assets unpacked from the Kast APK (reference only, not our code).
+    - apps/consumer/assets/**
+    - "**/build/**"
+
+linter:
+  rules:
+    public_member_api_docs: false
+    lines_longer_than_80_chars: false
+
+formatter:
+  page_width: 120
