@@ -1,0 +1,14 @@
+[package]
+name = "domain"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+# Pure types and rules. No IO, no async, no web framework.
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
