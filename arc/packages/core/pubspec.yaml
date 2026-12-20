@@ -1,0 +1,15 @@
+name: kast_core
+description: Pure Dart building blocks shared by every Kast package (Result, Failure, Money, DI locator).
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  equatable: ^3.0.0
+  get_it: ^9.3.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  test: ^1.26.0
