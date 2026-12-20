@@ -1,0 +1,33 @@
+name: kast_consumer
+description: Kast consumer app (iOS + Android).
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  dio: ^5.11.1
+  feature_auth: any
+  feature_cards: any
+  feature_home: any
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+  go_router: ^18.1.4
+  kast_api_client: any
+  kast_core: any
+  kast_local_store: any
+  kast_ui_kit: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
