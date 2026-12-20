@@ -1,0 +1,28 @@
+name: feature_cards
+description: Cards tab. List cards, freeze and unfreeze. Controls, reveal and live auths come in Season 5.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  bloc: ^9.2.2
+  bloc_concurrency: ^0.3.1
+  dio: ^5.11.1
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+  kast_api_client: any
+  kast_core: any
+  kast_local_store: any
+  kast_ui_kit: any
+
+dev_dependencies:
+  bloc_test: ^10.0.1
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.5
