@@ -1,6 +1,6 @@
-# Kast clone (Building ARC)
+# Kast: developer notes
 
-A Kast clone, hand-coded in Flutter and Rust. Season 1: Foundations.
+The Flutter workspace and Rust backend. See the root README for the overview.
 
 ```
 apps/consumer/            Flutter app (iOS + Android): bootstrap, get_it wiring, go_router shell
@@ -43,7 +43,7 @@ cd apps/consumer && flutter test integration_test --dart-define-from-file=env/de
 
 ## Notes
 
-- Toolchain here: Flutter 3.47.2 / Dart 3.13.2. Some newest package releases need Dart 3.14, so constraints use the versions pinned in `03-system-design/flutter-architecture.md`.
+- Toolchain here: Flutter 3.47.2 / Dart 3.13.2. Some newest package releases need Dart 3.14, so constraints are pinned to versions that support Dart 3.13.
 - Rust builds on the default nightly. Local `stable` is 1.92; run `rustup update stable` before Season 4 (Solana crates need ≥ 1.98.1).
 - `apps/consumer/assets/` holds the raw Kast APK asset dump (gitignored, not bundled). Assets a screen needs are copied into `packages/ui_kit/assets/` and declared in its `pubspec.yaml`.
-- Keep Kast-branded builds on your own devices: don't publish them to a store or a public repo.
+- Keep Kast-branded builds on your own devices: don't publish them to an app store.
