@@ -1,0 +1,15 @@
+name: kast_api_client
+description: Dio setup, interceptors and error mapping for the Kast API.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  dio: ^5.11.1
+  kast_core: any
+  uuid: ^4.6.0
+
+dev_dependencies:
+  test: ^1.26.0
