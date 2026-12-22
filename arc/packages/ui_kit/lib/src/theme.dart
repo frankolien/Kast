@@ -47,6 +47,7 @@ abstract final class KastTheme {
           backgroundColor: KastPalette.textPrimary,
           foregroundColor: KastPalette.bg,
           disabledBackgroundColor: KastPalette.tileHigh,
+          disabledForegroundColor: KastPalette.textSecondary,
           minimumSize: const Size.fromHeight(56),
           shape: const StadiumBorder(),
           textStyle: text.labelLarge,

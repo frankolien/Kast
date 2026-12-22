@@ -6,6 +6,7 @@ export 'src/widgets/kast_background.dart';
 export 'src/widgets/kast_bottom_nav.dart';
 export 'src/widgets/kast_button.dart';
 export 'src/widgets/kast_card.dart';
+export 'src/widgets/kast_code_field.dart';
 export 'src/widgets/kast_icon.dart';
 export 'src/widgets/kast_logo.dart';
 export 'src/widgets/kast_pill.dart';
