@@ -40,6 +40,7 @@ class AuthInterceptor extends QueuedInterceptor {
     try {
       handler.resolve(await _retry.fetch<dynamic>(request));
     } on DioException catch (e) {
+      if (e.response?.statusCode == 401) _tokens.onSessionExpired();
       handler.next(e);
     }
   }
