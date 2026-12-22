@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:feature_auth/feature_auth.dart';
 import 'package:feature_cards/feature_cards.dart';
 import 'package:feature_home/feature_home.dart';
+import 'package:feature_onboarding/feature_onboarding.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:kast_api_client/kast_api_client.dart';
@@ -26,6 +27,7 @@ Future<void> configureDependencies(GetIt sl) async {
     ),
   );
 
+  registerOnboardingFeature(sl);
   registerHomeFeature(sl, cache: JsonBox(await LocalStore.openBox(homeCacheBox)));
   registerCardsFeature(sl, cache: JsonBox(await LocalStore.openBox(cardsCacheBox)));
 }

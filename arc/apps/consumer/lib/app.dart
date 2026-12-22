@@ -1,4 +1,5 @@
 import 'package:feature_auth/feature_auth.dart';
+import 'package:feature_onboarding/feature_onboarding.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -10,10 +11,10 @@ class KastApp extends StatefulWidget {
   const KastApp({super.key});
 
   @override
-  State<KastApp> createState() => _ArcAppState();
+  State<KastApp> createState() => _KastAppState();
 }
 
-class _ArcAppState extends State<KastApp> {
+class _KastAppState extends State<KastApp> {
   late final GoRouter _router = buildRouter(sl);
 
   @override
@@ -24,8 +25,11 @@ class _ArcAppState extends State<KastApp> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: sl<AuthBloc>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: sl<AuthBloc>()),
+        BlocProvider.value(value: sl<OnboardingCubit>()),
+      ],
       child: MaterialApp.router(
         title: 'KAST',
         debugShowCheckedModeBanner: false,

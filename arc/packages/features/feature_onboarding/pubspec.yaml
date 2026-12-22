@@ -1,0 +1,26 @@
+name: feature_onboarding
+description: Post-sign-up onboarding. Biometrics, KAST Tag, contacts, terms and KYC, in an order the server enforces.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  dio: ^5.11.1
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+  hydrated_bloc: ^11.0.0
+  kast_api_client: any
+  kast_core: any
+  kast_ui_kit: any
+
+dev_dependencies:
+  bloc_test: ^10.0.1
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.5

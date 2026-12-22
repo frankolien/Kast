@@ -1,3 +1,4 @@
+import 'package:feature_auth/src/domain/repositories/auth_repository.dart';
 import 'package:feature_auth/src/presentation/bloc/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +18,8 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AuthBloc>().state;
-    void signIn() => context.read<AuthBloc>().add(const DevSignInRequested());
+    final busy = state is SignedOut ? state.busy : null;
+    void start(DevSessionKind kind) => context.read<AuthBloc>().add(DevSessionRequested(kind));
 
     final manifesto = Theme.of(
       context,
@@ -71,11 +73,20 @@ class WelcomeScreen extends StatelessWidget {
                   if (state case SignedOut(expired: true)) ...[
                     const SizedBox(height: KastSpace.lg),
                     const StatusChip('Your session ended. Log in again.', tone: StatusTone.warning),
+                    
                   ],
                   const Spacer(),
-                  KastButton(label: 'Sign up', onPressed: signIn),
+                  KastButton(
+                    label: 'Sign up',
+                    loading: busy == DevSessionKind.signUp,
+                    onPressed: busy == null ? () => start(DevSessionKind.signUp) : null,
+                  ),
                   const SizedBox(height: KastSpace.lg),
-                  KastButton(label: 'Log in', onPressed: signIn),
+                  KastButton(
+                    label: 'Log in',
+                    loading: busy == DevSessionKind.logIn,
+                    onPressed: busy == null ? () => start(DevSessionKind.logIn) : null,
+                  ),
                   const SizedBox(height: KastSpace.lg),
                 ],
               ),

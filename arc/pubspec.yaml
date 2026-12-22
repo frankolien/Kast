@@ -11,6 +11,7 @@ workspace:
   - packages/api_client
   - packages/local_store
   - packages/features/feature_auth
+  - packages/features/feature_onboarding
   - packages/features/feature_home
   - packages/features/feature_cards
 

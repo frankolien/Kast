@@ -22,7 +22,17 @@ enum KastIcons {
   search,
   inBound,
   outBound,
-  usersSingle;
+  usersSingle,
+  arrowLeft,
+  faceId,
+  contacts,
+  file,
+  identify,
+  shieldVerify,
+  camera,
+  check,
+  warning,
+  userCheck;
 
   String get asset {
     final file = name.replaceAllMapped(RegExp('[A-Z]'), (m) => '_${m[0]!.toLowerCase()}');

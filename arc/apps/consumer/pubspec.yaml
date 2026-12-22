@@ -13,6 +13,7 @@ dependencies:
   feature_auth: any
   feature_cards: any
   feature_home: any
+  feature_onboarding: any
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.2

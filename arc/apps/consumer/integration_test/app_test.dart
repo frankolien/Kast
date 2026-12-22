@@ -1,7 +1,9 @@
+import 'package:feature_auth/feature_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kast_consumer/main.dart' as app;
+import 'package:kast_core/kast_core.dart';
 
 const _pause = bool.fromEnvironment('E2E_PAUSE');
 
@@ -15,14 +17,29 @@ Future<void> _hold(WidgetTester tester, String name) async {
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('sign in (dev), see balances, freeze and unfreeze a card', (tester) async {
+  testWidgets('sign up, walk onboarding, see balances, freeze and unfreeze a card', (tester) async {
     await app.main();
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
-    final devButton = find.text('Log in');
-    if (devButton.evaluate().isNotEmpty) {
-      await _hold(tester, 'welcome');
-      await tester.tap(devButton);
+    if (find.text('Sign up').evaluate().isEmpty) {
+      sl<AuthBloc>().add(const SignOutRequested());
+      await tester.pumpAndSettle(const Duration(seconds: 2));
+    }
+    await _hold(tester, 'welcome');
+    await tester.tap(find.text('Sign up'));
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+
+    for (final (title, action) in [
+      ('Enable Face ID / Touch ID', 'Skip'),
+      ('Claim your KAST Tag', 'Skip'),
+      ('Find your friends on KAST', 'Continue'),
+      ('Terms and Conditions', 'Accept all and continue'),
+      ('Verify your identity', 'Start verification'),
+      ('Verification status', 'Continue'),
+    ]) {
+      expect(find.text(title), findsOneWidget, reason: 'expected the "$title" step');
+      await _hold(tester, 'onboarding_$title');
+      await tester.tap(find.text(action));
       await tester.pumpAndSettle(const Duration(seconds: 2));
     }
 
