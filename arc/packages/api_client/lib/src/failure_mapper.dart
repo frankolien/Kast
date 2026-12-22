@@ -22,7 +22,12 @@ Failure toFailure(Object error) {
       message: message,
     ),
     _ when response.statusCode == 401 => Unauthorized(message),
-    _ => Server(code: code, statusCode: response.statusCode, message: message),
+    _ => Server(
+      code: code,
+      statusCode: response.statusCode,
+      details: Map<String, Object?>.from(err['details'] as Map? ?? const {}),
+      message: message,
+    ),
   };
 }
 

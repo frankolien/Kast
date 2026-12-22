@@ -41,11 +41,12 @@ final class InsufficientFunds extends Failure {
 }
 
 final class Server extends Failure {
-  const Server({this.code, this.statusCode, String? message}) : super(message);
+  const Server({this.code, this.statusCode, this.details = const {}, String? message}) : super(message);
 
   final String? code;
   final int? statusCode;
+  final Map<String, Object?> details;
 
   @override
-  List<Object?> get props => [message, code, statusCode];
+  List<Object?> get props => [message, code, statusCode, details];
 }
