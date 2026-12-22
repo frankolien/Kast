@@ -1,9 +1,11 @@
-use domain::{Card, CardKind, CardStatus, Money};
+use domain::{Card, CardKind, CardStatus, Money, Onboarding, User};
 use serde::Serialize;
 use std::{collections::HashMap, sync::RwLock};
 use uuid::Uuid;
 
 pub struct AppState {
+    pub demo_user_id: Uuid,
+    pub users: RwLock<HashMap<Uuid, User>>,
     pub accounts: Vec<AccountView>,
     pub cards: RwLock<HashMap<Uuid, Card>>,
 }
@@ -78,7 +80,16 @@ impl AppState {
             ),
         ];
 
+        let demo = User {
+            first_name: Some("Frank".into()),
+            kast_tag: Some("frankolien".into()),
+            onboarding: Onboarding::finished(),
+            ..User::new(Uuid::now_v7())
+        };
+
         Self {
+            demo_user_id: demo.id,
+            users: RwLock::new(HashMap::from([(demo.id, demo)])),
             accounts,
             cards: RwLock::new(cards.into_iter().map(|c| (c.id, c)).collect()),
         }
