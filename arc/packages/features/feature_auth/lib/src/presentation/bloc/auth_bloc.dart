@@ -4,7 +4,6 @@ import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:feature_auth/src/domain/repositories/auth_repository.dart';
-import 'package:kast_core/kast_core.dart';
 
 sealed class AuthEvent {
   const AuthEvent();
@@ -14,10 +13,8 @@ final class AuthStarted extends AuthEvent {
   const AuthStarted();
 }
 
-final class DevSessionRequested extends AuthEvent {
-  const DevSessionRequested(this.kind);
-
-  final DevSessionKind kind;
+final class SessionStarted extends AuthEvent {
+  const SessionStarted();
 }
 
 final class SignOutRequested extends AuthEvent {
@@ -40,14 +37,12 @@ final class AuthUnknown extends AuthState {
 }
 
 final class SignedOut extends AuthState {
-  const SignedOut({this.expired = false, this.busy, this.failure});
+  const SignedOut({this.expired = false});
 
   final bool expired;
-  final DevSessionKind? busy;
-  final Failure? failure;
 
   @override
-  List<Object?> get props => [expired, busy, failure];
+  List<Object?> get props => [expired];
 }
 
 final class SignedIn extends AuthState {
@@ -57,7 +52,7 @@ final class SignedIn extends AuthState {
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc(this._repo) : super(const AuthUnknown()) {
     on<AuthStarted>(_onStarted, transformer: droppable());
-    on<DevSessionRequested>(_onDevSession, transformer: droppable());
+    on<SessionStarted>((_, emit) => emit(const SignedIn()));
     on<SignOutRequested>(_onSignOut, transformer: droppable());
     on<_SessionExpired>(_onExpired);
     _expirySub = _repo.sessionExpired.listen((_) => add(const _SessionExpired()));
@@ -68,16 +63,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   Future<void> _onStarted(AuthStarted event, Emitter<AuthState> emit) async {
     emit(await _repo.restore() ? const SignedIn() : const SignedOut());
-  }
-
-  Future<void> _onDevSession(DevSessionRequested event, Emitter<AuthState> emit) async {
-    emit(SignedOut(busy: event.kind));
-    switch (await _repo.startDevSession(event.kind)) {
-      case Ok():
-        emit(const SignedIn());
-      case Err(:final failure):
-        emit(SignedOut(failure: failure));
-    }
   }
 
   Future<void> _onSignOut(SignOutRequested event, Emitter<AuthState> emit) async {

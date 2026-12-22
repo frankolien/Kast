@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kast_consumer/main.dart' as app;
 import 'package:kast_core/kast_core.dart';
+import 'package:kast_ui_kit/kast_ui_kit.dart';
 
 const _pause = bool.fromEnvironment('E2E_PAUSE');
 
@@ -17,7 +18,7 @@ Future<void> _hold(WidgetTester tester, String name) async {
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('sign up, walk onboarding, see balances, freeze and unfreeze a card', (tester) async {
+  testWidgets('sign up with a phone code, walk onboarding, see balances, freeze and unfreeze a card', (tester) async {
     await app.main();
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
@@ -27,6 +28,19 @@ void main() {
     }
     await _hold(tester, 'welcome');
     await tester.tap(find.text('Sign up'));
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+
+    final national = '80${(DateTime.now().millisecondsSinceEpoch % 100000000).toString().padLeft(8, '0')}';
+    await tester.enterText(find.byKey(const Key('phone-input')), national);
+    await tester.pumpAndSettle();
+    await _hold(tester, 'phone');
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+
+    expect(find.text('Enter the code'), findsOneWidget);
+    final devCode = tester.widget<KastTag>(find.byKey(const Key('dev-code'))).label.split(' ').last;
+    await _hold(tester, 'otp');
+    await tester.enterText(find.byKey(const Key('kast-code-input')), devCode);
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
     for (final (title, action) in [

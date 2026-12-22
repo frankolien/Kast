@@ -21,7 +21,14 @@ GoRouter buildRouter(GetIt sl) {
     redirect: (context, state) => guardRoute(auth: auth.state, onboarding: onboarding.state, at: state.matchedLocation),
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
-      GoRoute(path: Routes.welcome, builder: (_, _) => const WelcomeScreen()),
+      GoRoute(
+        path: Routes.welcome,
+        builder: (context, _) => WelcomeScreen(
+          onSignUp: () => context.push(Routes.signUp),
+          onLogIn: () => context.push(Routes.logIn),
+        ),
+        routes: [for (final flow in PhoneFlow.values) _phoneRoute(sl, flow)],
+      ),
       GoRoute(
         path: Routes.onboarding,
         builder: (_, _) => const OnboardingLoadingScreen(),
@@ -68,4 +75,25 @@ GoRouter buildRouter(GetIt sl) {
 
 StatefulShellBranch _branch(String path, Widget Function(BuildContext) screen) => StatefulShellBranch(
   routes: [GoRoute(path: path, builder: (context, _) => screen(context))],
+);
+
+GoRoute _phoneRoute(GetIt sl, PhoneFlow flow) => GoRoute(
+  path: flow == PhoneFlow.signUp ? 'sign-up' : 'log-in',
+  builder: (context, _) => PhoneScreen(
+    createCubit: () => sl<PhoneCubit>(param1: flow),
+    onBack: context.pop,
+    onCodeSent: (challenge) => context.push(Routes.verify(flow), extra: challenge),
+  ),
+  routes: [
+    GoRoute(
+      path: 'verify',
+      redirect: (_, state) => state.extra is OtpChallenge ? null : Routes.welcome,
+      builder: (context, state) => OtpScreen(
+        challenge: state.extra! as OtpChallenge,
+        createCubit: (challenge) => sl<OtpCubit>(param1: challenge),
+        onBack: context.pop,
+        onVerified: () => sl<AuthBloc>().add(const SessionStarted()),
+      ),
+    ),
+  ],
 );

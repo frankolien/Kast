@@ -1,5 +1,11 @@
 export 'src/di/auth_module.dart';
+export 'src/domain/entities/country.dart';
+export 'src/domain/entities/otp_challenge.dart';
 export 'src/domain/repositories/auth_repository.dart';
 export 'src/presentation/bloc/auth_bloc.dart';
+export 'src/presentation/bloc/otp_cubit.dart';
+export 'src/presentation/bloc/phone_cubit.dart';
+export 'src/presentation/screens/otp_screen.dart';
+export 'src/presentation/screens/phone_screen.dart';
 export 'src/presentation/screens/splash_screen.dart';
 export 'src/presentation/screens/welcome_screen.dart';

@@ -1,11 +1,13 @@
-import 'package:feature_auth/src/domain/repositories/auth_repository.dart';
 import 'package:feature_auth/src/presentation/bloc/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kast_ui_kit/kast_ui_kit.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({required this.onSignUp, required this.onLogIn, super.key});
+
+  final VoidCallback onSignUp;
+  final VoidCallback onLogIn;
 
   static const _lines = <(String, double)>[
     ('THE WORLD IS UNPREDICTABLE.', 0.92),
@@ -18,8 +20,6 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AuthBloc>().state;
-    final busy = state is SignedOut ? state.busy : null;
-    void start(DevSessionKind kind) => context.read<AuthBloc>().add(DevSessionRequested(kind));
 
     final manifesto = Theme.of(
       context,
@@ -76,17 +76,9 @@ class WelcomeScreen extends StatelessWidget {
                     
                   ],
                   const Spacer(),
-                  KastButton(
-                    label: 'Sign up',
-                    loading: busy == DevSessionKind.signUp,
-                    onPressed: busy == null ? () => start(DevSessionKind.signUp) : null,
-                  ),
+                  KastButton(label: 'Sign up', onPressed: onSignUp),
                   const SizedBox(height: KastSpace.lg),
-                  KastButton(
-                    label: 'Log in',
-                    loading: busy == DevSessionKind.logIn,
-                    onPressed: busy == null ? () => start(DevSessionKind.logIn) : null,
-                  ),
+                  KastButton(label: 'Log in', onPressed: onLogIn),
                   const SizedBox(height: KastSpace.lg),
                 ],
               ),
