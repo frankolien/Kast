@@ -17,11 +17,27 @@ macro_rules! service {
 
 macro_rules! session {
     ($svc:expr, $kind:expr) => {{
+        let phone = if $kind == "log_in" {
+            api::state::DEMO_PHONE.to_owned()
+        } else {
+            format!("+23480{:08}", uuid::Uuid::new_v4().as_u128() % 100_000_000)
+        };
+        let sent: Value = test::read_body_json(
+            test::call_service(
+                &$svc,
+                test::TestRequest::post()
+                    .uri("/auth/v1/otp/send")
+                    .set_json(json!({ "phone": phone, "purpose": $kind }))
+                    .to_request(),
+            )
+            .await,
+        )
+        .await;
         let res: Value = test::call_and_read_body_json(
             &$svc,
             test::TestRequest::post()
-                .uri("/auth/v1/dev/session")
-                .set_json(json!({ "kind": $kind }))
+                .uri("/auth/v1/otp/verify")
+                .set_json(json!({ "challenge_id": sent["challenge_id"], "code": sent["dev_code"] }))
                 .to_request(),
         )
         .await;

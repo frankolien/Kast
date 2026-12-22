@@ -4,6 +4,8 @@ use serde::Deserialize;
 pub struct Settings {
     pub env: String,
     pub http: Http,
+    #[serde(default)]
+    pub auth: Auth,
     pub telemetry: Telemetry,
 }
 
@@ -11,6 +13,12 @@ pub struct Settings {
 pub struct Http {
     pub host: String,
     pub port: u16,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Auth {
+    #[serde(default)]
+    pub echo_codes: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]

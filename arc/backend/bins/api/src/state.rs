@@ -1,11 +1,15 @@
-use domain::{Card, CardKind, CardStatus, Money, Onboarding, User};
+use domain::{Card, CardKind, CardStatus, Money, Onboarding, OtpChallenge, Phone, User};
 use serde::Serialize;
 use std::{collections::HashMap, sync::RwLock};
 use uuid::Uuid;
 
+pub const DEMO_PHONE: &str = "+15555550100";
+
 pub struct AppState {
-    pub demo_user_id: Uuid,
+    pub echo_codes: bool,
     pub users: RwLock<HashMap<Uuid, User>>,
+    pub challenges: RwLock<HashMap<Uuid, OtpChallenge>>,
+    pub sessions: RwLock<HashMap<String, Uuid>>,
     pub accounts: Vec<AccountView>,
     pub cards: RwLock<HashMap<Uuid, Card>>,
 }
@@ -84,12 +88,17 @@ impl AppState {
             first_name: Some("Frank".into()),
             kast_tag: Some("frankolien".into()),
             onboarding: Onboarding::finished(),
-            ..User::new(Uuid::now_v7())
+            ..User::new(
+                Uuid::now_v7(),
+                Phone::parse(DEMO_PHONE).expect("demo phone is valid"),
+            )
         };
 
         Self {
-            demo_user_id: demo.id,
+            echo_codes: true,
             users: RwLock::new(HashMap::from([(demo.id, demo)])),
+            challenges: RwLock::new(HashMap::new()),
+            sessions: RwLock::new(HashMap::new()),
             accounts,
             cards: RwLock::new(cards.into_iter().map(|c| (c.id, c)).collect()),
         }

@@ -7,7 +7,10 @@ async fn main() -> anyhow::Result<()> {
     let settings = Settings::load_from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../config"))?;
     platform::telemetry::init(&settings.telemetry);
 
-    let state = web::Data::new(AppState::seeded());
+    let state = web::Data::new(AppState {
+        echo_codes: settings.auth.echo_codes,
+        ..AppState::seeded()
+    });
 
     let addr = (settings.http.host.clone(), settings.http.port);
     tracing::info!(env = %settings.env, host = %addr.0, port = addr.1, "Kast api listening");

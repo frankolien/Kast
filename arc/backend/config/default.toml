@@ -5,6 +5,9 @@
 host = "127.0.0.1"
 port = 8080
 
+[auth]
+echo_codes = false
+
 [telemetry]
 # "pretty" for local dev, "json" in deployed environments.
 format = "pretty"

@@ -1,3 +1,6 @@
 [http]
 # 0.0.0.0 so the Android emulator (10.0.2.2) and real phones on Wi-Fi can reach it.
 host = "0.0.0.0"
+
+[auth]
+echo_codes = true
