@@ -21,11 +21,11 @@ dev_dependencies:
 melos:
   scripts:
     analyze:
-      run: melos exec -- flutter analyze .
+      run: dart run melos exec -- flutter analyze .
       description: Analyze every package.
     test:
-      run: melos exec --dir-exists=test -- flutter test
+      run: dart run melos exec --dir-exists=test -- flutter test
       description: Run tests in every package that has them.
     gen:
-      run: melos exec --depends-on=build_runner -- dart run build_runner build -d
+      run: dart run melos exec --depends-on=build_runner -- dart run build_runner build -d
       description: Run code generation (freezed, json_serializable) where used.
